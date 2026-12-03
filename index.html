@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     Copyright (C) 2026 The Doce de Leite authors
+     Web installer of Doce de Leite. Published on GitHub Pages by .github/workflows/pages.yml together
+     with manifest.json and the firmware images (doce-de-leite-<chip>.bin) of the latest release.
+     Uses ESP Web Tools (Web Serial: Chrome or Edge on a computer). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doce de Leite: installer</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem;
+         line-height: 1.5; color: #2b1d0e; background: #fbf3e4; }
+  h1 { color: #8a4b12; margin-bottom: 0; }
+  .version { color: #7a6a58; margin-top: 0; }
+  .box { background: #fff; border-radius: 12px; padding: 1rem 1.25rem; margin: 1.25rem 0;
+         box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  esp-web-install-button { --esp-tools-button-color: #8a4b12; }
+  a { color: #8a4b12; }
+  body:not(.pt) [lang="pt"], body.pt [lang="en"] { display: none; }
+  .warn { color: #a12; }
+</style>
+</head>
+<body>
+<h1>Doce de Leite</h1>
+<p class="version"><span lang="en">Version</span><span lang="pt">Versão</span> <span id="version"></span></p>
+
+<div class="box">
+  <h2 lang="en">1. Install the firmware on the controller</h2>
+  <h2 lang="pt">1. Instale o firmware no controlador</h2>
+  <ol lang="en">
+    <li>Use <b>Chrome</b> or <b>Edge</b> on a computer (not on a phone).</li>
+    <li>Plug the ESP32 board into the computer with a USB <b>data</b> cable.</li>
+    <li>Click the button below and choose the board's port. ESP32, ESP32-C3 and ESP32-S3 are detected automatically.</li>
+  </ol>
+  <ol lang="pt">
+    <li>Use o <b>Chrome</b> ou o <b>Edge</b> num computador (não no celular).</li>
+    <li>Ligue a placa ESP32 no computador com um cabo USB <b>de dados</b>.</li>
+    <li>Clique no botão abaixo e escolha a porta da placa. ESP32, ESP32-C3 e ESP32-S3 são detectados sozinhos.</li>
+  </ol>
+  <esp-web-install-button manifest="manifest.json">
+    <span slot="unsupported" class="warn">
+      <span lang="en">This browser can't talk to USB devices. Open this page in Chrome or Edge on a computer.</span>
+      <span lang="pt">Este navegador não acessa dispositivos USB. Abra esta página no Chrome ou no Edge num computador.</span>
+    </span>
+    <span slot="not-allowed" class="warn">
+      <span lang="en">The page must be opened over https.</span>
+      <span lang="pt">A página precisa ser aberta por https.</span>
+    </span>
+  </esp-web-install-button>
+  <p lang="en"><small>If no port shows up: hold the board's <b>BOOT</b> button while plugging the cable in, then try again.
+    On a board that had other firmware, accept erasing it. Updating without erasing keeps your configuration.</small></p>
+  <p lang="pt"><small>Se nenhuma porta aparecer: segure o botão <b>BOOT</b> da placa enquanto liga o cabo e tente de novo.
+    Numa placa que tinha outro firmware, aceite apagar. Atualizar sem apagar mantém a sua configuração.</small></p>
+</div>
+
+<div class="box">
+  <h2 lang="en">2. Install the Android app (optional)</h2>
+  <h2 lang="pt">2. Instale o app Android (opcional)</h2>
+  <p lang="en">On the phone, download <a id="apk-en" href="#">doce-de-leite.apk</a> and open it. Android will ask you to allow
+    installing apps from the browser or file manager. Without the app you can configure the controller from any phone:
+    hold button 1 while powering it on and connect to the Wi-Fi <b>DoceDeLeite</b> (password <b>docedeleite</b>).</p>
+  <p lang="pt">No celular, baixe o <a id="apk-pt" href="#">doce-de-leite.apk</a> e abra. O Android vai pedir para permitir
+    instalar apps pelo navegador ou pelo gerenciador de arquivos. Sem o app dá para configurar por qualquer celular:
+    segure o botão 1 ao ligar o controlador e conecte no Wi-Fi <b>DoceDeLeite</b> (senha <b>docedeleite</b>).</p>
+</div>
+
+<p><a id="repo" href="#">GitHub</a> · GPL-3.0-or-later</p>
+
+<script>
+  if (/^pt\b/i.test(navigator.language || "")) { document.body.classList.add("pt"); document.documentElement.lang = "pt"; }
+  fetch("manifest.json").then(r => r.json()).then(m => {
+    document.getElementById("version").textContent = m.version;
+    // https://<owner>.github.io/<repo>/  ->  https://github.com/<owner>/<repo>
+    const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1];
+    const base = "https://github.com/" + owner + "/" + repo;
+    document.getElementById("repo").href = base;
+    for (const id of ["apk-en", "apk-pt"])
+      document.getElementById(id).href = base + "/releases/latest/download/doce-de-leite.apk";
+  });
+</script>
+</body>
+</html>

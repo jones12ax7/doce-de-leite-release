@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Publishes the web installer (index.html) on GitHub Pages with the firmware images of the
+# latest release and a manifest.json for ESP Web Tools. Runs when the source repository's
+# workflow publishes a release here (it uses a personal token, so the event fires), or by
+# hand (Actions > Pages > Run workflow), e.g. after changing index.html.
+name: Pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Firmware of the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir public
+          cp index.html public/
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern 'doce-de-leite-*.bin' --dir public
+          cat > public/manifest.json <<JSON
+          {
+            "name": "Doce de Leite",
+            "version": "${tag#v}",
+            "new_install_prompt_erase": true,
+            "builds": [
+              { "chipFamily": "ESP32-C3", "parts": [{ "path": "doce-de-leite-esp32c3.bin", "offset": 0 }] },
+              { "chipFamily": "ESP32",    "parts": [{ "path": "doce-de-leite-esp32.bin",   "offset": 0 }] },
+              { "chipFamily": "ESP32-S3", "parts": [{ "path": "doce-de-leite-esp32s3.bin", "offset": 0 }] }
+            ]
+          }
+          JSON
+          ls -l public
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
