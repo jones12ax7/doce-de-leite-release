@@ -225,7 +225,15 @@ de controle (`0x80` = último pacote).
 
 ## Licença
 
-Copyright (C) 2026 The Doce de Leite authors. GPL-3.0-or-later; veja [`LICENSE`](LICENSE). Distribuído
-**sem nenhuma garantia**.
+Copyright (C) 2026 The Doce de Leite authors. Todos os direitos reservados.
+
+A partir da versão 1.5, o Doce de Leite é **gratuito, de código fechado e sem nenhuma garantia**: veja a
+[licença em português](LICENSE.pt.md) (vale o texto em inglês, em [`LICENSE`](LICENSE)). Em resumo, você pode
+usá-lo, compartilhar cópias não modificadas e vender controladores com ele instalado, mas não vender o
+software em si nem distribuir versões modificadas.
+
+As versões até a 1.4 continuam sob a [GPL-3.0-or-later](LICENSE-1.4-and-earlier.txt). Os componentes de
+terceiros mantêm as próprias licenças: veja [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt). Os arquivos
+`relink-<chip>.zip` de cada release servem apenas para quem quiser trocar as bibliotecas LGPL do firmware.
 
 Partes deste projeto foram escritas com a ajuda de IA (Claude, da Anthropic).

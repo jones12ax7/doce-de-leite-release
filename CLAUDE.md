@@ -9,3 +9,5 @@ section Releases); its workflow `release.yml` creates the releases here with a p
   release, writes `manifest.json` and deploys to Pages: https://jones12ax7.github.io/doce-de-leite-release/
   (Settings › Pages › Source = GitHub Actions).
 - Binaries are not committed: they live only as release assets.
+- License: `LICENSE` (closed-source freeware, from 1.5 on), `LICENSE.pt.md` and `THIRD_PARTY_NOTICES.txt` are copies
+  of the ones in the source repository. `LICENSE-1.4-and-earlier.txt` is the GPL-3.0 of the older releases.

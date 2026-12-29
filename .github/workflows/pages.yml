@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: LicenseRef-DoceDeLeite-Freeware
 # Publishes the web installer (index.html) on GitHub Pages with the firmware images of the
 # latest release and a manifest.json for ESP Web Tools. Runs when the source repository's
 # workflow publishes a release here (it uses a personal token, so the event fires), or by

@@ -225,7 +225,14 @@ bytes. Each packet starts with a control byte (`0x80` = last packet).
 
 ## License
 
-Copyright (C) 2026 The Doce de Leite authors. GPL-3.0-or-later; see [`LICENSE`](LICENSE). Distributed
-**without any warranty**.
+Copyright (C) 2026 The Doce de Leite authors. All rights reserved.
+
+From version 1.5 on, Doce de Leite is **free to use, closed source and without any warranty**: see
+[`LICENSE`](LICENSE). In short, you may use it, share unmodified copies and sell controllers with it
+installed, but not sell the software itself or distribute modified versions.
+
+Versions up to 1.4 remain under the [GPL-3.0-or-later](LICENSE-1.4-and-earlier.txt). Third-party components keep
+their own licenses: see [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt). The `relink-<chip>.zip` files of
+each release are only for those who want to replace the LGPL libraries in the firmware.
 
 Parts of this project were written with the help of AI (Claude, by Anthropic).

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- SPDX-License-Identifier: GPL-3.0-or-later
+<!-- SPDX-License-Identifier: LicenseRef-DoceDeLeite-Freeware
      Copyright (C) 2026 The Doce de Leite authors
      Web installer of Doce de Leite. Published on GitHub Pages by .github/workflows/pages.yml together
      with manifest.json and the firmware images (doce-de-leite-<chip>.bin) of the latest release.
@@ -67,7 +67,9 @@
     segure o botão 1 ao ligar o controlador e conecte no Wi-Fi <b>DoceDeLeite</b> (senha <b>docedeleite</b>).</p>
 </div>
 
-<p><a id="repo" href="#">GitHub</a> · GPL-3.0-or-later</p>
+<p><a id="repo" href="#">GitHub</a> ·
+  <a class="lic" data-f="LICENSE" lang="en" href="#">Free to use, no warranty</a>
+  <a class="lic" data-f="LICENSE.pt.md" lang="pt" href="#">Uso gratuito, sem garantia</a></p>
 
 <script>
   if (/^pt\b/i.test(navigator.language || "")) { document.body.classList.add("pt"); document.documentElement.lang = "pt"; }
@@ -77,6 +79,7 @@
     const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1];
     const base = "https://github.com/" + owner + "/" + repo;
     document.getElementById("repo").href = base;
+    for (const a of document.querySelectorAll(".lic")) a.href = base + "/blob/main/" + a.dataset.f;
     for (const id of ["apk-en", "apk-pt"])
       document.getElementById(id).href = base + "/releases/latest/download/doce-de-leite.apk";
   });
