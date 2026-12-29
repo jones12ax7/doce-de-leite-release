@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Firmware of the latest release
@@ -57,5 +57,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
+      # right after the upload GitHub may not list the artifact yet ("No artifacts named github-pages",
+      # seen on 2026-12-29): wait, and try once more if it still fails
+      - run: sleep 15
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
