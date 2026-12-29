@@ -11,3 +11,5 @@ section Releases); its workflow `release.yml` creates the releases here with a p
 - Binaries are not committed: they live only as release assets.
 - License: `LICENSE` (closed-source freeware, from 1.5 on), `LICENSE.pt.md` and `THIRD_PARTY_NOTICES.txt` are copies
   of the ones in the source repository. `LICENSE-1.4-and-earlier.txt` is the GPL-3.0 of the older releases.
+- Pages ignores a second deployment of the same commit, so each release needs a new commit here: the source
+  repository's `release.yml` commits `VERSION` before creating the release. To deploy by hand, commit something first.

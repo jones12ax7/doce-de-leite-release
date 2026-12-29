@@ -1,13 +1,19 @@
 # SPDX-License-Identifier: LicenseRef-DoceDeLeite-Freeware
 # Publishes the web installer (index.html) on GitHub Pages with the firmware images of the
 # latest release and a manifest.json for ESP Web Tools. Runs when the source repository's
-# workflow publishes a release here (it uses a personal token, so the event fires), or by
+# workflow publishes a release here (it uses a personal token, so the event fires), when the page changes, or by
 # hand (Actions > Pages > Run workflow), e.g. after changing index.html.
 name: Pages
 
 on:
   release:
     types: [published]
+  # Pages ignores a second deployment of the same commit (1.5.1 stayed at 1.5 for this reason): the source
+  # repository commits VERSION here before each release. VERSION is not in this list on purpose, or this
+  # event would deploy that commit with the previous release.
+  push:
+    branches: [main]
+    paths: [index.html, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
