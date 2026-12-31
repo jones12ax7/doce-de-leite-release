@@ -18,7 +18,7 @@ U8g2                           BSD-2-Clause          olikraus@gmail.com
                                                      https://github.com/olikraus/u8g2
 ArduinoJson                    MIT                   Benoit Blanchon
                                                      https://arduinojson.org
-Inconsolata font (in U8g2)     OFL-1.1               Raph Levien and others (see below)
+Inconsolata font               OFL-1.1               Raph Levien and others (see below)
 X11 misc fonts (in U8g2)       public domain         "Public domain font. Share and enjoy."
 
 Components inside ESP-IDF, among others: FreeRTOS (MIT, Amazon.com, Inc. or its affiliates), lwIP (BSD,
@@ -43,6 +43,8 @@ Inconsolata font
 Original Roman version created by Raph Levien using his own tools and FontForge. Copyright 2006 Raph
 Levien. Hellenic glyphs Copyright 2010-2012 Dimosthenis Kaponis. Cyrillic glyphs Copyright 2012 MihailJP.
 Some glyphs modified by Greg Omelaenko, using FontForge. Converted to the U8g2 format by the U8g2 project.
+The large characters (presets, scenes, groups) are bitmaps generated from the variable version of the font:
+Copyright 2006 The Inconsolata Project Authors (https://github.com/cyrealtype/Inconsolata).
 Licensed under the SIL Open Font License 1.1: https://openfontlicense.org (text below).
 
 ================================================================================
